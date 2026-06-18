@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<ma charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TalentAI — Smart Job Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #f2f0eb;
+    --border: rgba(0,0,0,0.09);
+    --border-md: rgba(0,0,0,0.14);
+    --text: #1a1916;
+    --muted: #6b6860;
+    --hint: #a09d96;
+    --accent: #1d4ed8;
+    --accent-bg: #eff4ff;
+    --accent-text: #1d4ed8;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --amber: #92400e;
+    --amber-bg: #fffbeb;
+    --red: #991b1b;
+    --red-bg: #fff1f2;
+    --purple: #5b21b6;
+    --purple-bg: #f5f3ff;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,246,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--accent); display: flex; align-items: center;
+    justify-content: center;
+  }
+  .logo-mark svg { width: 14px; height: 14px; fill: white; }
+  .nav-center { display: flex; gap: 2px; }
+  .nav-tab {
+    padding: 7px 16px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 400;
+    cursor: pointer; border: none; background: transparent;
+    color: var(--muted); transition: all 0.18s; letter-spacing: 0.01em;
+  }
+  .nav-tab:hover { background: var(--surface2); color: var(--text); }
+  .nav-tab.active { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow); }
+  .nav-right { display: flex; gap: 10px; align-items: center; }
+  .btn { padding: 8px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.18s; font-family: 'DM Sans', sans-serif; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border-md); color: var(--text); }
+  .btn-ghost:hover { background: var(--surface2); }
+  .btn-solid { background: var(--accent); color: white; border: none; }
+  .btn-solid:hover { background: #1a44c0; }
+  .btn-lg { padding: 11px 24px; font-size: 15px; border-radius: var(--radius); }
+  .btn-outline-accent { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); border-radius: var(--radius-sm); padding: 8px 18px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.18s; font-family: 'DM Sans', sans-serif; }
+  .btn-outline-accent:hover { background: var(--accent-bg); }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.22s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 32px; }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px 36px;
+    margin-bottom: 28px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(29,78,216,0.06) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-bg); color: var(--accent-text);
+    font-size: 12px; font-weight: 500; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 18px; letter-spacing: 0.04em;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 600;
+    line-height: 1.2; margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p { font-size: 16px; color: var(--muted); margin-bottom: 28px; max-width: 520px; line-height: 1.7; }
+  .search-bar {
+    display: flex; gap: 10px; align-items: center;
+    background: var(--bg); border: 1.5px solid var(--border-md);
+    border-radius: var(--radius); padding: 6px 6px 6px 16px;
+    max-width: 680px;
+    transition: border-color 0.18s;
+  }
+  .search-bar:focus-within { border-color: var(--accent); }
+  .search-bar input {
+    flex: 1; border: none; background: transparent;
+    font-size: 14px; color: var(--text); outline: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .search-bar input::placeholder { color: var(--hint); }
+  .search-divider { width: 1px; height: 22px; background: var(--border-md); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .chip {
+    padding: 5px 14px; border-radius: 20px; font-size: 13px;
+    border: 1px solid var(--border-md); background: transparent;
+    color: var(--muted); cursor: pointer; transition: all 0.18s;
+  }
+  .chip:hover, .chip.active { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(29,78,216,0.3); }
+
+  /* SECTION */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-size: 16px; font-weight: 500; color: var(--text); }
+  .see-all { font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; font-family: inherit; }
+
+  /* JOB CARDS */
+  .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .job-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    cursor: pointer; transition: all 0.2s; position: relative;
+    box-shadow: var(--shadow);
+  }
+  .job-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--border-md); }
+  .job-card.featured { border-color: rgba(29,78,216,0.25); }
+  .job-card.featured::before {
+    content: 'Top match';
+    position: absolute; top: -1px; right: 16px;
+    background: var(--accent); color: white;
+    font-size: 10px; font-weight: 600; padding: 3px 10px;
+    border-radius: 0 0 8px 8px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .jc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .company-logo {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 600; flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .match-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; padding: 4px 10px;
+    border-radius: 20px; background: var(--green-bg); color: var(--green);
+  }
+  .match-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .job-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .job-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 6px; background: var(--surface2); color: var(--muted); }
+  .jc-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  .salary { font-size: 14px; font-weight: 600; color: var(--text); }
+  .posted { font-size: 12px; color: var(--hint); }
+
+  /* AI TOOLS PAGE */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .tool-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px;
+    cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow);
+  }
+  .tool-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .tool-card.active-tool { border-color: var(--accent); background: var(--accent-bg); }
+  .tool-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px; }
+  .tool-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+  .tool-card p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title { font-size: 17px; font-weight: 500; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .panel-badge { font-size: 11px; background: var(--accent-bg); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+
+  .upload-zone {
+    border: 1.5px dashed var(--border-md); border-radius: var(--radius);
+    padding: 36px; text-align: center; cursor: pointer; transition: all 0.18s; margin-bottom: 16px;
+  }
+  .upload-zone:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .upload-zone .up-icon { font-size: 32px; margin-bottom: 10px; }
+  .upload-zone p { font-size: 14px; color: var(--muted); }
+  .upload-zone strong { color: var(--accent); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+  .form-input, .form-select, .form-textarea {
+    padding: 10px 14px; border: 1px solid var(--border-md);
+    border-radius: var(--radius-sm); background: var(--surface2);
+    font-size: 14px; color: var(--text); outline: none;
+    font-family: 'DM Sans', sans-serif; transition: border-color 0.18s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); background: white; }
+  .form-textarea { resize: vertical; line-height: 1.6; }
+  .form-select { cursor: pointer; }
+
+  .ai-result {
+    background: var(--surface2); border-radius: var(--radius);
+    padding: 20px; margin-top: 18px; display: none;
+    border-left: 3px solid var(--accent);
+  }
+  .ai-result.show { display: block; animation: fadeIn 0.3s ease; }
+
+  .score-block { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+  .score-ring {
+    width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 600;
+    background: conic-gradient(var(--accent) 0% 82%, var(--surface2) 82% 100%);
+    position: relative;
+  }
+  .score-ring::before {
+    content: ''; position: absolute;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--surface2);
+  }
+  .score-num { position: relative; z-index: 1; color: var(--text); font-size: 18px; font-weight: 600; }
+  .score-info h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .score-info p { font-size: 13px; color: var(--muted); }
+
+  .skill-bars { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .sb-row { display: flex; flex-direction: column; gap: 4px; }
+  .sb-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .sb-track { height: 6px; background: var(--border); border-radius: 3px; }
+  .sb-fill { height: 6px; border-radius: 3px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+
+  .suggestions p { font-size: 13px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--border); line-height: 1.6; }
+  .suggestions p:last-child { border-bottom: none; }
+  .sugg-dot { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .cover-output {
+    background: var(--surface2); border-radius: var(--radius);
+    padding: 20px; font-size: 14px; color: var(--text); line-height: 1.85;
+    white-space: pre-wrap; display: none; margin-top: 18px; border-left: 3px solid var(--green);
+  }
+  .cover-output.show { display: block; animation: fadeIn 0.3s ease; }
+
+  .generating-msg {
+    display: none; align-items: center; gap: 10px; padding: 16px 0;
+    font-size: 13px; color: var(--muted);
+  }
+  .generating-msg.show { display: flex; }
+  .spin {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--border-md); border-top-color: var(--accent);
+    animation: spin 0.7s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* RECRUITER */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--hint); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 28px; font-weight: 600; color: var(--text); font-family: 'Playfair Display', serif; }
+  .stat-sub { font-size: 12px; color: var(--green); margin-top: 4px; font-weight: 500; }
+
+  .candidate-list { display: flex; flex-direction: column; gap: 10px; }
+  .cand-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; background: var(--surface2);
+    border-radius: var(--radius-sm); transition: background 0.15s;
+  }
+  .cand-row:hover { background: var(--bg); }
+  .cand-left { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .cand-name { font-size: 14px; font-weight: 500; }
+  .cand-role { font-size: 12px; color: var(--muted); }
+  .cand-right { display: flex; align-items: center; gap: 12px; }
+  .match-score { font-size: 14px; font-weight: 600; color: var(--green); }
+  .status-badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+  .s-new { background: var(--accent-bg); color: var(--accent-text); }
+  .s-review { background: var(--amber-bg); color: var(--amber); }
+  .s-interview { background: var(--green-bg); color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 32px; font-size: 13px;
+    color: var(--hint); border-top: 1px solid var(--border); margin-top: 20px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; }
+    .nav-center { display: none; }
+    .container { padding: 20px 16px; }
+    .hero { padding: 28px 20px; }
+    .hero h1 { font-size: 26px; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .recruiter-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <div style="margin:20px 0;">
+  <input id="email" placeholder="Email">
+  <input id="password" placeholder="Password" type="password">
+  <button onclick="signup()">Sign Up</button>
+  <button onclick="login()">Login</button>
+  </div>
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16"><path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z"/></svg>
+    </div>
+    TalentAI
+  </a>
+  <div class="nav-center">
+    <button class="nav-tab active" onclick="showPage('seeker', this)">Job seeker</button>
+    <button class="nav-tab" onclick="showPage('ai', this)">AI tools</button>
+    <button class="nav-tab" onclick="showPage('recruiter', this)">Recruiter</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-ghost">Sign in</button>
+    <button class="btn btn-solid">Post a job</button>
+  </div>
+</nav>
+
+<!-- JOB SEEKER PAGE -->
+<div id="page-seeker" class="page active">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-eyebrow">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+        AI-powered matching
+      </div>
+      <h1>Find your next role,<br><em>perfectly matched</em></h1>
+      <p>Smart job matching based on your skills, experience, and goals — not just keywords. Let AI do the heavy lifting.</p>
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="color:var(--hint);flex-shrink:0"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M15 15L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="job-search" placeholder="Job title, skill, or company..." />
+        <div class="search-divider"></div>
+        <input placeholder="Location or Remote" style="max-width:160px;" />
+        <button class="btn btn-solid" style="border-radius:8px;padding:8px 18px;" onclick="runSearch()">Search</button>
+      </div>
+      <div class="chips">
+        <button class="chip active" onclick="toggleChip(this)">All</button>
+        <button class="chip" onclick="toggleChip(this)">Remote</button>
+        <button class="chip" onclick="toggleChip(this)">Full-time</button>
+        <button class="chip" onclick="toggleChip(this)">Startup</button>
+        <button class="chip" onclick="toggleChip(this)">₹10L+</button>
+        <button class="chip" onclick="toggleChip(this)">Engineering</button>
+        <button class="chip" onclick="toggleChip(this)">Design</button>
+        <button class="chip" onclick="toggleChip(this)">Product</button>
+        <button class="chip" onclick="toggleChip(this)">Marketing</button>
+        <button class="chip" onclick="toggleChip(this)">Data</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title" id="jobs-heading">AI-matched jobs for you</span>
+      <button class="see-all">See all →</button>
+    </div>
+
+    <div class="jobs-grid" id="jobs-grid">
+</div>
+</div>
+</div>
+<!-- AI TOOLS PAGE -->
+<div id="page-ai" class="page">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:20px;">
+      <span class="section-title">AI-powered career tools</span>
+      <span style="font-size:13px;color:var(--muted);">Click a tool to get started</span>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" id="tc-resume" onclick="activateTool('resume')">
+        <div class="tool-icon" style="background:#eff4ff;">📄</div>
+        <h3>Resume analyzer</h3>
+        <p>Get an AI score, skill gap analysis, and tailored improvements.</p>
+      </div>
+      <div class="tool-card" id="tc-cover" onclick="activateTool('cover')">
+        <div class="tool-icon" style="background:#f0fdf4;">✉️</div>
+        <h3>Cover letter generator</h3>
+        <p>Generate a personalized cover letter for any job in seconds.</p>
+      </div>
+      <div class="tool-card" id="tc-match" onclick="activateTool('match')">
+        <div class="tool-icon" style="background:#f5f3ff;">🎯</div>
+        <h3>Job match score</h3>
+        <p>See how well your profile matches any job description.</p>
+      </div>
+      <div class="tool-card" id="tc-interview" onclick="activateTool('interview')">
+        <div class="tool-icon" style="background:#fffbeb;">🎤</div>
+        <h3>Interview prep</h3>
+        <p>Practice with role-specific questions and get AI feedback.</p>
+      </div>
+    </div>
+
+    <!-- Resume Analyzer -->
+    <div id="tool-resume" class="panel" style="display:none;">
+      <div class="panel-title">Resume analyzer <span class="panel-badge">AI-powered</span></div>
+      <div class="upload-zone" onclick="showResumeResult()">
+        <div class="up-icon">📄</div>
+        <p>Drop your resume here or <strong>click to upload</strong></p>
+        <p style="font-size:12px;margin-top:6px;color:var(--hint);">PDF or DOCX · max 5MB</p>
+      </div>
+      <button class="btn btn-solid btn-lg" style="width:100%;" onclick="showResumeResult()">Analyze with AI</button>
+      <div class="ai-result" id="resume-result">
+        <div class="score-block">
+          <div class="score-ring"><span class="score-num">82</span></div>
+          <div class="score-info">
+            <h4>Good resume — a few tweaks will make it great</h4>
+            <p>Strong experience section. Needs more quantified wins and better ATS keywords.</p>
+          </div>
+        </div>
+        <div class="skill-bars">
+          <div class="sb-row"><div class="sb-label"><span>Work experience</span><span>90%</span></div><div class="sb-track"><div class="sb-fill" style="width:90%;background:var(--accent);"></div></div></div>
+          <div class="sb-row"><div class="sb-label"><span>Keywords &amp; ATS</span><span>68%</span></div><div class="sb-track"><div class="sb-fill" style="width:68%;background:#f59e0b;"></div></div></div>
+          <div class="sb-row"><div class="sb-label"><span>Quantified impact</span><span>55%</span></div><div class="sb-track"><div class="sb-fill" style="width:55%;background:#ef4444;"></div></div></div>
+          <div class="sb-row"><div class="sb-label"><span>Formatting &amp; clarity</span><span>85%</span></div><div class="sb-track"><div class="sb-fill" style="width:85%;background:var(--accent);"></div></div></div>
+        </div>
+        <div class="suggestions">
+          <p><span class="sugg-dot">→</span>Add metrics to bullet points — e.g. "increased conversion by 23%"</p>
+          <p><span class="sugg-dot">→</span>Include keywords like "cross-functional collaboration" and "roadmap planning"</p>
+          <p><span class="sugg-dot">→</span>Shorten your summary to 2–3 lines maximum</p>
+          <p><span class="sugg-dot">→</span>Add a skills section with top 6–8 hard skills listed clearly</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cover Letter Generator -->
+    <div id="tool-cover" class="panel" style="display:none;">
+      <div class="panel-title">Cover letter generator <span class="panel-badge">AI-powered</span></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Your name</label><input class="form-input" id="cl-name" placeholder="e.g. Surabhi Sharma" /></div>
+        <div class="form-group"><label class="form-label">Target role</label><input class="form-input" id="cl-role" placeholder="e.g. Product Manager" /></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Company</label><input class="form-input" id="cl-company" placeholder="e.g. Razorpay" /></div>
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Job description (paste here)</label><textarea class="form-textarea" id="cl-jd" rows="4" placeholder="Paste the full job description..."></textarea></div>
+      <div class="form-group" style="margin-bottom:20px;"><label class="form-label">Your highlights &amp; key achievements</label><textarea class="form-textarea" id="cl-skills" rows="3" placeholder="e.g. 4 years in B2B SaaS, led team of 6, doubled user retention from 40% to 80%..."></textarea></div>
+      <button class="btn btn-solid btn-lg" style="width:100%;" onclick="generateCover()">Generate cover letter</button>
+      <div class="generating-msg" id="cl-loading"><div class="spin"></div> AI is crafting your letter...</div>
+      <div class="cover-output" id="cl-output"></div>
+    </div>
+
+    <!-- Job Match Score -->
+    <div id="tool-match" class="panel" style="display:none;">
+      <div class="panel-title">Job match score <span class="panel-badge">AI-powered</span></div>
+      <div class="form-group" style="margin-bottom:14px;"><label class="form-label">Paste the job description</label><textarea class="form-textarea" rows="4" placeholder="Copy and paste the job description you want to check..."></textarea></div>
+      <div class="form-group" style="margin-bottom:20px;"><label class="form-label">Your skills &amp; experience summary</label><textarea class="form-textarea" rows="3" placeholder="Briefly describe your background, top skills, and years of experience..."></textarea></div>
+      <button class="btn btn-solid btn-lg" style="width:100%;" onclick="showMatchResult()">Check my match</button>
+      <div class="ai-result" id="match-result">
+        <div class="score-block">
+          <div class="score-ring" style="background: conic-gradient(var(--green) 0% 79%, var(--surface2) 79% 100%);"><span class="score-num">79%</span></div>
+          <div class="score-info">
+            <h4>Strong match</h4>
+            <p>You meet most requirements. Two gaps to address will improve your chances significantly.</p>
+          </div>
+        </div>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:16px;font-size:13px;color:var(--muted);line-height:1.8;">
+          <p><strong style="color:var(--text);">You have:</strong> Product strategy, stakeholder management, data analysis, roadmap planning</p>
+          <p style="margin-top:8px;"><strong style="color:var(--text);">Missing:</strong> SQL proficiency · Agile at scale</p>
+          <p style="margin-top:8px;"><strong style="color:var(--text);">Tip:</strong> Highlight your analytics work — the JD emphasizes data-driven decisions heavily. A short SQL course on your resume would close the gap.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interview Prep -->
+    <div id="tool-interview" class="panel" style="display:none;">
+      <div class="panel-title">Interview prep <span class="panel-badge">AI-powered</span></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Target role</label><input class="form-input" id="iv-role" placeholder="e.g. Frontend Engineer" /></div>
+        <div class="form-group"><label class="form-label">Interview type</label>
+          <select class="form-select"><option>Behavioral</option><option>Technical</option><option>Case study</option><option>HR round</option><option>System design</option></select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:20px;"><label class="form-label">Company (optional)</label><input class="form-input" placeholder="e.g. Google, Zomato, Startup..."></div>
+      <button class="btn btn-solid btn-lg" style="width:100%;" onclick="showInterviewQs()">Generate practice questions</button>
+      <div class="ai-result" id="iv-result">
+        <p style="font-size:14px;font-weight:500;margin-bottom:16px;">Practice questions for you</p>
+        <div class="suggestions">
+          <p><span class="sugg-dot">1.</span>Tell me about a time you made a major technical decision with limited information.</p>
+          <p><span class="sugg-dot">2.</span>How do you handle disagreements with a senior engineer on architecture choices?</p>
+          <p><span class="sugg-dot">3.</span>Describe a project where you improved performance significantly. What was your approach?</p>
+          <p><span class="sugg-dot">4.</span>How do you stay current with new frameworks and tools?</p>
+          <p><span class="sugg-dot">5.</span>Walk me through how you'd design a rate-limiting system for a high-traffic API.</p>
+        </div>
+        <button class="btn-outline-accent" style="width:100%;margin-top:16px;padding:10px;" onclick="alert('Connect this to the Claude API for live model answers!')">Get model answers →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECRUITER PAGE -->
+<div id="page-recruiter" class="page">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-label">Active jobs</div><div class="stat-value">12</div><div class="stat-sub">+3 this week</div></div>
+      <div class="stat-card"><div class="stat-label">Total applicants</div><div class="stat-value">347</div><div class="stat-sub">+48 today</div></div>
+      <div class="stat-card"><div class="stat-label">AI shortlisted</div><div class="stat-value">28</div><div class="stat-sub">Auto-filtered</div></div>
+      <div class="stat-card"><div class="stat-label">Interviews set</div><div class="stat-value">9</div><div class="stat-sub">This week</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">AI-screened candidates <span class="panel-badge">Ranked by match</span></div>
+      <div class="candidate-list">
+        <div class="cand-row">
+          <div class="cand-left">
+            <div class="avatar" style="background:#eff4ff;color:#1d4ed8;">AP</div>
+            <div><div class="cand-name">Surabhi pathak</div><div class="cand-role">Senior Product Designer · 6 yrs exp · Bangalore</div></div>
+          </div>
+          <div class="cand-right">
+            <span class="match-score">96%</span>
+            <span class="status-badge s-interview">Interview</span>
+            <button class="btn btn-ghost" style="font-size:13px;padding:6px 14px;">View profile</button>
+          </div>
+        </div>
+        <div class="cand-row">
+          <div class="cand-left">
+            <div class="avatar" style="background:#f0fdf4;color:#15803d;">NK</div>
+            <div><div class="cand-name">Kajal ojha</div><div class="cand-role">Frontend Engineer · 4 yrs exp · Mumbai</div></div>
+          </div>
+          <div class="cand-right">
+            <span class="match-score">92%</span>
+            <span class="status-badge s-review">In review</span>
+            <button class="btn btn-ghost" style="font-size:13px;padding:6px 14px;">View profile</button>
+          </div>
+        </div>
+        <div class="cand-row">
+          <div class="cand-left">
+            <div class="avatar" style="background:#fffbeb;color:#92400e;">RS</div>
+            <div><div class="cand-name">Chhabi bhagel</div><div class="cand-role">Data Scientist · 3 yrs exp · Delhi</div></div>
+          </div>
+          <div class="cand-right">
+            <span class="match-score">88%</span>
+            <span class="status-badge s-new">New</span>
+            <button class="btn btn-ghost" style="font-size:13px;padding:6px 14px;">View profile</button>
+          </div>
+        </div>
+        <div class="cand-row">
+          <div class="cand-left">
+            <div class="avatar" style="background:#f5f3ff;color:#5b21b6;">PM</div>
+            <div><div class="cand-name">Abhijeet tiwari</div><div class="cand-role">Product Manager · 5 yrs exp · Remote</div></div>
+          </div>
+          <div class="cand-right">
+            <span class="match-score">85%</span>
+            <span class="status-badge s-new">New</span>
+            <button class="btn btn-ghost" style="font-size:13px;padding:6px 14px;">View profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Post a new job</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Job title</label><input class="form-input" placeholder="e.g. Senior UX Designer" /></div>
+        <div class="form-group"><label class="form-label">Department</label>
+          <select class="form-select"><option>Engineering</option><option>Design</option><option>Product</option><option>Marketing</option><option>Data</option><option>Operations</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Location</label><input class="form-input" placeholder="City or Remote" /></div>
+        <div class="form-group"><label class="form-label">Salary range (LPA)</label><input class="form-input" placeholder="e.g. 20–35" /></div>
+      </div>
+      <div class="form-group" style="margin-bottom:20px;"><label class="form-label">Job description</label><textarea class="form-textarea" rows="5" placeholder="Describe the role, responsibilities, and requirements..."></textarea></div>
+      <div style="display:flex;gap:12px;" class="recruiter-actions">
+        <button class="btn-outline-accent" style="flex:1;padding:11px;" onclick="alert('Connect to Claude API to auto-draft job descriptions!')">Draft with AI →</button>
+        <button class="btn btn-solid btn-lg" style="flex:1;" onclick="postJob()">
+  Post job
+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built with TalentAI · Smart hiring for India's best teams · © 2026
+</footer>
+
+<script>
+  async function signup() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+await fetch('http://localhost:5000/jobs', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': localStorage.getItem("token") // 🔥 REQUIRED
+  },
+  body: JSON.stringify({
+    title,
+    company: "My Company",
+    location
+  })
+});
+async function login() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const res = await fetch('http://localhost:5000/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json(); // 👈 VERY IMPORTANT
+
+  if (res.ok) {
+    // 🔥 SAVE TOKEN
+    localStorage.setItem("token", data.token);
+
+    alert("Login success 🎉");
+  } else {
+    alert(data.message || "Login failed ❌");
+  }
+}
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  function toggleChip(el) {
+    el.classList.toggle('active');
+  }
+
+  function runSearch() {
+    const q = document.getElementById('job-search').value.trim();
+    if (q) {
+      document.getElementById('jobs-heading').textContent = 'AI results for "' + q + '"';
+    }
+  }
+
+  document.getElementById('job-search').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') runSearch();
+  });
+
+  function activateTool(name) {
+    ['resume','cover','match','interview'].forEach(t => {
+      document.getElementById('tool-' + t).style.display = 'none';
+      const tc = document.getElementById('tc-' + t);
+      if (tc) tc.classList.remove('active-tool');
+    });
+    document.getElementById('tool-' + name).style.display = 'block';
+    const tc = document.getElementById('tc-' + name);
+    if (tc) tc.classList.add('active-tool');
+  }
+
+  function showResumeResult() {
+    const r = document.getElementById('resume-result');
+    r.classList.add('show');
+    r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function generateCover() {
+    const name = document.getElementById('cl-name').value || 'Surabhi';
+    const role = document.getElementById('cl-role').value || 'Product Manager';
+    const company = document.getElementById('cl-company').value || 'your company';
+    const loading = document.getElementById('cl-loading');
+    const output = document.getElementById('cl-output');
+    output.classList.remove('show');
+    loading.classList.add('show');
+    setTimeout(() => {
+      loading.classList.remove('show');
+      output.textContent =
+`Dear Hiring Team,
+
+I am writing to express my strong interest in the ${role} position at ${company}. With a background in building user-centric products and a track record of driving measurable impact, I am confident I would bring real value to your team.
+
+In my previous roles, I have led cross-functional initiatives from ideation to launch — working closely with engineering, design, and business stakeholders to deliver outcomes that matter. I thrive in fast-paced environments and enjoy translating ambiguous problems into clear, actionable product strategies.
+
+What excites me most about ${company} is your commitment to innovation and the opportunity to shape products used at scale. I would love to bring my skills and energy to your team and help drive the next chapter of growth.
+
+Thank you for considering my application. I look forward to the opportunity to connect.
+
+Warm regards,
+${name}`;
+      output.classList.add('show');
+      output.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 2000);
+  }
+
+  function showMatchResult() {
+    const r = document.getElementById('match-result');
+    r.classList.add('show');
+    r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function showInterviewQs() {
+    const r = document.getElementById('iv-result');
+    r.classList.add('show');
+    r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+ async function loadJobs() {
+  try {
+    console.log("Loading jobs...");
+
+    const res = await fetch('http://localhost:5000/jobs');
+    const jobs = await res.json();
+
+    console.log("Jobs:", jobs);
+
+    const grid = document.getElementById('jobs-grid');
+
+    if (!grid) {
+      console.log("jobs-grid not found ❌");
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    jobs.forEach(job => {
+      const div = document.createElement('div');
+      div.className = 'job-card';
+
+      div.innerHTML = `
+        <div class="job-title">${job.title}</div>
+        <div class="job-meta">${job.company} · ${job.location}</div>
+      `;
+
+      grid.appendChild(div);
+    });
+
+  } catch (err) {
+    console.error("ERROR:", err);
+  }
+}
+
+
+document.addEventListener("DOMContentLoaded", loadJobs);
+async function postJob() {
+  const title = document.querySelector('input[placeholder="e.g. Senior UX Designer"]').value;
+  const location = document.querySelector('input[placeholder="City or Remote"]').value;
+
+  await fetch('http://localhost:5000/jobs', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title,
+      company: "New Company",
+      location
+    })
+  });
+
+  alert("Job added!");
+  loadJobs();
+}
+</script>
+</body>
+</html>
